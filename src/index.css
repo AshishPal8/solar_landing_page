@@ -1,0 +1,60 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #ffffff;
+    color: #141414;
+    overflow-x: hidden;
+  }
+}
+
+@layer utilities {
+  .font-syne {
+    font-family: 'Syne', sans-serif;
+  }
+  .font-dm {
+    font-family: 'DM Sans', sans-serif;
+  }
+  .text-gradient-green {
+    background: linear-gradient(135deg, #2d7a4f, #3fa06a);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .text-gradient-solar {
+    background: linear-gradient(135deg, #f07c20, #f9a057);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .canvas-cursor {
+    cursor: grab;
+  }
+  .canvas-cursor:active {
+    cursor: grabbing;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #f0eeea; }
+::-webkit-scrollbar-thumb { background: #2d7a4f; border-radius: 3px; }
+
+/* Hero slide transition */
+.hero-slide-enter { opacity: 0; transform: translateY(20px); }
+.hero-slide-enter-active { opacity: 1; transform: translateY(0); transition: all 0.8s ease; }
+.hero-slide-exit { opacity: 1; }
+.hero-slide-exit-active { opacity: 0; transition: opacity 0.5s ease; }
+
+/* Number counter animation */
+@keyframes countUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.count-anim { animation: countUp 0.5s ease forwards; }
